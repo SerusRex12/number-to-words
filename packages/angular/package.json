@@ -1,6 +1,6 @@
 {
   "name": "@serusrex/number-to-words-angular",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Angular pipe for @serusrex/number-to-words: {{ amount | numberToWords }}.",
   "license": "MIT",
   "author": "SerusRex12",
