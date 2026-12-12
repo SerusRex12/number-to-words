@@ -5,4 +5,3 @@ dist-tsc/
 .DS_Store
 coverage/
 .angular/
-CLAUDE.md
