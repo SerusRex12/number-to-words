@@ -1,6 +1,6 @@
 {
   "name": "@serusrex/number-to-words",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Spells out numbers and currency amounts in English words, with configurable currency, decimal style (words, fraction, or none), negatives, and no practical size limit.",
   "license": "MIT",
   "author": "SerusRex12",
@@ -36,7 +36,8 @@
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prepack": "cp ../../README.md ./README.md && cp ../../LICENSE ./LICENSE"
   },
   "devDependencies": {
     "vitest": "^5.1.2"

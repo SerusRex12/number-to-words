@@ -97,6 +97,29 @@ describe('numberToWords: currency', () => {
   });
 });
 
+describe('numberToWords: currencyPosition', () => {
+  it('puts the currency at the end, after the fraction, when asked', () => {
+    expect(numberToWords('1234.50', { currency: PHP, currencyPosition: 'end' }).words).toBe(
+      'One Thousand Two Hundred Thirty Four and 50/100 Pesos Only',
+    );
+    expect(numberToWords(1000, { currency: PHP, currencyPosition: 'end' }).words).toBe('One Thousand Pesos Only');
+    expect(numberToWords('1.05', { currency: PHP, currencyPosition: 'end' }).words).toBe('One and 05/100 Peso Only');
+  });
+
+  it('keeps the currency after the number with decimalStyle "words", even when "end" is requested', () => {
+    expect(numberToWords('2.50', { currency: USD, decimalStyle: 'words', currencyPosition: 'end' }).words).toBe(
+      'Two Dollars and Fifty Cents Only',
+    );
+  });
+
+  it('gives the same output in both positions with decimalStyle "none"', () => {
+    const afterNumber = numberToWords('100.99', { currency: PHP, decimalStyle: 'none', currencyPosition: 'afterNumber' }).words;
+    const end = numberToWords('100.99', { currency: PHP, decimalStyle: 'none', currencyPosition: 'end' }).words;
+    expect(afterNumber).toBe(end);
+    expect(afterNumber).toBe('One Hundred Pesos Only');
+  });
+});
+
 describe('SCALES', () => {
   it('is exported for callers who want to know the supported range', () => {
     expect(SCALES[0]).toBe('');

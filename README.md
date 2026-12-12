@@ -44,6 +44,7 @@ numberToWords(-5, { currency: USD, decimalStyle: 'none' }).words;
 |---|---|---|
 | `currency` | none | `CurrencyWords`: `{ singular, plural, subunitSingular?, subunitPlural? }`. Omit for a plain number, no "Only". |
 | `decimalStyle` | `'fraction'` | `'words'` \| `'fraction'` \| `'none'` |
+| `currencyPosition` | `'afterNumber'` | `'afterNumber'`: "Four Pesos and 50/100 Only". `'end'`: "Four and 50/100 Pesos Only". Forced to `'afterNumber'` when `decimalStyle` is `'words'` (the subunit already names the currency); with `'none'` both give the same output. |
 | `suffix` | `'Only'` when `currency` is set, else `''` | Pass `''` to drop it. |
 | `negativeWord` | `'Negative'` | |
 | `zeroWord` | `'Zero'` | |

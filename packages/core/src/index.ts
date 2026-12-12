@@ -17,11 +17,21 @@ export const USD: CurrencyWords = { singular: 'Dollar', plural: 'Dollars', subun
 /** How the fraction (centavos/cents) is rendered. */
 export type DecimalStyle = 'words' | 'fraction' | 'none';
 
+/** Where the currency name goes: right after the integer, or after the fraction. */
+export type CurrencyPosition = 'afterNumber' | 'end';
+
 export interface NumberToWordsOptions {
   /** Spells out "<currency> Only" when set; omitted for a plain number. */
   currency?: CurrencyWords;
   /** 'fraction' (default): "and 50/100"; 'words': "and Fifty Centavos"; 'none': drop the fraction. */
   decimalStyle?: DecimalStyle;
+  /**
+   * 'afterNumber' (default): "Four Pesos and 50/100 Only". 'end': "Four and
+   * 50/100 Pesos Only". With decimalStyle 'words' the currency always stays
+   * after the integer, since the subunit word already names it; with 'none'
+   * both positions produce the same output.
+   */
+  currencyPosition?: CurrencyPosition;
   /** Appended after the currency, when currency is set. Default "Only"; pass '' for none. */
   suffix?: string;
   negativeWord?: string;
@@ -52,14 +62,24 @@ function pluralize(n: bigint | number, words: CurrencyWords, part: 'main' | 'sub
  * largest named scale (see SCALES) — never a silent wrong answer.
  */
 export function numberToWords(value: number | string, options: NumberToWordsOptions = {}): NumberToWordsResult {
-  const { currency, decimalStyle = 'fraction', suffix = currency ? 'Only' : '', negativeWord = 'Negative', zeroWord = 'Zero' } = options;
+  const {
+    currency,
+    decimalStyle = 'fraction',
+    currencyPosition = 'afterNumber',
+    suffix = currency ? 'Only' : '',
+    negativeWord = 'Negative',
+    zeroWord = 'Zero',
+  } = options;
   const { negative, integer, fraction } = parseAmount(value);
+
+  // 'words' already names the subunit, so the currency can only go after the integer.
+  const currencyAfterNumber = currency && (currencyPosition === 'afterNumber' || decimalStyle === 'words');
 
   const integerWords = integer === 0n ? zeroWord : toTitleCase(integerToWords(integer));
   const parts: string[] = [];
   if (negative) parts.push(negativeWord);
   parts.push(integerWords);
-  if (currency) parts.push(pluralize(integer, currency, 'main'));
+  if (currencyAfterNumber) parts.push(pluralize(integer, currency, 'main'));
 
   const fractionNum = Number(fraction);
   if (fractionNum > 0 && decimalStyle !== 'none') {
@@ -71,6 +91,7 @@ export function numberToWords(value: number | string, options: NumberToWordsOpti
       if (currency) parts.push(pluralize(fractionNum, currency, 'subunit'));
     }
   }
+  if (currency && !currencyAfterNumber) parts.push(pluralize(integer, currency, 'main'));
   if (suffix) parts.push(suffix);
 
   return { words: parts.join(' '), negative, integer, fraction };
