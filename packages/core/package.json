@@ -1,0 +1,44 @@
+{
+  "name": "@serusrex/number-to-words",
+  "version": "0.1.0",
+  "description": "Spells out numbers and currency amounts in English words, with configurable currency, decimal style (words, fraction, or none), negatives, and no practical size limit.",
+  "license": "MIT",
+  "author": "SerusRex12",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SerusRex12/number-to-words.git",
+    "directory": "packages/core"
+  },
+  "funding": {
+    "type": "buy-me-a-coffee",
+    "url": "https://buymeacoffee.com/serusrex12"
+  },
+  "keywords": [
+    "number-to-words",
+    "amount-to-words",
+    "currency",
+    "words",
+    "payroll",
+    "invoice",
+    "check"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "sideEffects": false,
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}

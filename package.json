@@ -1,0 +1,17 @@
+{
+  "name": "number-to-words-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "packages/angular"
+  ],
+  "scripts": {
+    "build": "npm run build -w @serusrex/number-to-words && npm run build -w @serusrex/number-to-words-angular",
+    "test": "npm test -w @serusrex/number-to-words",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3"
+  }
+}
